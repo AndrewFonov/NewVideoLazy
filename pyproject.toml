@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "newvideolazy"
+version = "0.1.0"
+description = "Fast FFmpeg-first desktop video editor for Windows"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "PySide6>=6.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.4.0",
+  "pytest>=8.2.0",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["video_lazy_editor*"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --cov=video_lazy_editor.core --cov=video_lazy_editor.pipeline --cov-report=term-missing --cov-fail-under=85"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "W"]
+ignore = ["N802", "N803", "N815"]
+
+[tool.black]
+line-length = 100
